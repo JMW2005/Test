@@ -82,6 +82,10 @@ input:focus{border-color:var(--accent)}
 .shake{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .msg{min-height:22px;margin-top:8px;font-size:13px;color:var(--bad)}
+.msg .hint{color:var(--muted)}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sug{font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--accent);border-radius:99px;padding:8px 14px;cursor:pointer}
+.sug:hover,.sug:focus-visible{background:var(--accent);color:#1a1209;outline:none}
 .reveal{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;animation:drop .35s ease-out}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
 .reveal .ans{font-family:var(--display);font-size:30px;font-weight:800;margin:2px 0}
@@ -141,7 +145,7 @@ textarea{width:100%;font:inherit;font-size:13px;background:#0f0b08;color:var(--i
   <h2>The Mother Lode</h2>
   <p>Every prompt hides one Mother Lode. It isn't always the rarest answer. It's a satisfying one that some players will actually find. Hit it for the biggest score.</p>
   <h2>Spelling</h2>
-  <p>Typos of a letter or two are forgiven on longer words, and common alternative names work too. The game always shows which answer your guess matched.</p>
+  <p>Capitals, punctuation and plurals don't matter, and common alternative names work too. If your guess is close but not exact, like a typo, the start of a title or one word of a longer name, the game suggests what you probably meant. Tap a suggestion to lock it in, or keep typing.</p>
 </section>
 
 <!-- PLAY -->
@@ -402,8 +406,16 @@ function tick(){
 $("form").onsubmit = e=>{
   e.preventDefault(); if(!G||G.locked) return;
   const v = $("guess").value; if(!v.trim()) return;
-  const a = matchAnswer(G.list[G.i], v);
+  const p = G.list[G.i], a = matchAnswer(p, v);
   if(!a){
+    const sugs = suggestAnswers(p, v);
+    if(sugs.length){
+      // close but not exact: offer the answers they probably meant instead of guessing for them
+      $("msg").innerHTML = `<span class="hint">"${esc(v.trim())}" is close. Did you mean:</span><div class="sugs">${
+        sugs.map((s,i)=>`<button type="button" class="sug" data-i="${i}">${esc(s.name)}</button>`).join("")}</div>`;
+      $("msg").querySelectorAll(".sug").forEach(btn=>btn.onclick=()=>{ if(!G.locked) lockIn(sugs[+btn.dataset.i], v.trim()); });
+      $("guess").select(); return;
+    }
     $("msg").textContent = `"${v.trim()}" isn't in this seam. Try another.`;
     $("guess").classList.remove("shake"); void $("guess").offsetWidth; $("guess").classList.add("shake");
     $("guess").select(); return;

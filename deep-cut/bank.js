@@ -128,16 +128,36 @@ async function loadBank(){
   return {prompts, issues, files:list};
 }
 
+/* Exact match only: same words once capitals, punctuation, accents, a leading "the" and a plural "s" are ignored. */
 function matchAnswer(p, input){
   const k = norm(input); if(!k) return null;
   const variants = [k]; if(k.length>3 && k.endsWith("s")) variants.push(k.slice(0,-1));
   for(const a of p.answers) for(const key of a.keys) if(variants.includes(key) || variants.includes(key.replace(/s$/,""))) return a;
-  let best=null, bd=9;
-  for(const a of p.answers) for(const key of a.keys){
-    if(key.length<5) continue;
-    const max = key.length>=9 ? 2 : 1;
-    const d = lev(k,key,max);
-    if(d<=max && d<bd){bd=d;best=a;}
+  return null;
+}
+
+/* Close-but-not-right guesses: returns up to `n` answers the player probably meant, best first.
+   Counts as close when the guess is a small typo away, is the start of a longer answer,
+   or is one whole word of a multi-word answer ("nemo" -> "Finding Nemo"). */
+function suggestAnswers(p, input, n=3){
+  const k = norm(input); if(k.length<3) return [];
+  const words = input.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(Boolean);
+  const scored = new Map();
+  const consider = (a, score) => { if(!scored.has(a) || scored.get(a)>score) scored.set(a, score); };
+  for(const a of p.answers){
+    const nameWords = a.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(w=>w.length>=4 && !/^(the|and|of|a)$/.test(w));
+    for(const key of a.keys){
+      if(key.length<3) continue;
+      const max = Math.max(1, Math.min(3, Math.floor(key.length*0.3)));
+      const d = lev(k, key, max);
+      if(d<=max){ consider(a, d); continue; }
+      if(k.length>=4 && key.startsWith(k) && k.length>=key.length*0.4) consider(a, 2 + (key.length-k.length)/key.length);
+    }
+    // one full word of the answer typed on its own, or a small typo of that word
+    if(words.length===1) for(const w of nameWords){
+      if(w===words[0]) consider(a, 1.5);
+      else if(w.length>=5 && lev(words[0], w, 1)<=1) consider(a, 2.5);
+    }
   }
-  return best;
+  return [...scored.entries()].sort((x,y)=>x[1]-y[1] || x[0].rank-y[0].rank).slice(0,n).map(e=>e[0]);
 }

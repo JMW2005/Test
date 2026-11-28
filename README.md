@@ -67,7 +67,7 @@ When you change `deep-cut/index.html`, bump `VERSION` in `deep-cut/sw.js` so ins
 - Each day gives you **7 pop-culture prompts**, such as "Name a Pixar movie", with **20 seconds** each to type one answer.
 - **The rarer your answer, the deeper you dig.** Answers are grouped into strata: Topsoil 30 ft, Clay 75 ft, Shale 120 ft, Bedrock 180 ft, Magma 240 ft.
 - Every prompt hides one **Mother Lode** (360 ft), a satisfying answer some players will find.
-- Guesses that aren't on the list don't use up your turn. Small typos and common alternative names are accepted.
+- Guesses that aren't on the list don't use up your turn. Common alternative names are accepted, and close guesses (typos, partial titles) get "Did you mean…?" suggestions you can tap.
 - **Practice shaft** gives random prompts, from everything or from one category. Your streak, best depth and Mother Lodes found are saved in your browser.
 
 There is no game server. The popularity figures ("X diggers picked this") are estimated from the order of each answer list.

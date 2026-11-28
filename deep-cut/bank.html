@@ -141,9 +141,9 @@ $("list").addEventListener("input",e=>{
   if(!e.target.matches(".test input")) return;
   const p = all[+e.target.closest("details").dataset.i], v = e.target.value, out = e.target.nextElementSibling;
   if(!v.trim()){ out.textContent=""; return; }
-  const a = matchAnswer(p,v);
-  out.textContent = a ? `→ ${a.name} (${tier(a)}, ${pct(a.share)})` : "→ not accepted";
-  out.style.color = a ? "var(--ok)" : "var(--bad)";
+  const a = matchAnswer(p,v), sugs = a ? [] : suggestAnswers(p,v);
+  out.textContent = a ? `→ ${a.name} (${tier(a)}, ${pct(a.share)})` : sugs.length ? `→ close. Suggests: ${sugs.map(x=>x.name).join(", ")}` : "→ not accepted";
+  out.style.color = a ? "var(--ok)" : sugs.length ? "var(--warn)" : "var(--bad)";
 });
 </script>
 </body>
