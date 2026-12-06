@@ -40,3 +40,9 @@ You start with 1 strike and can hold up to 2. Kills fill the strike meter: chick
 | Bull | Boss on every 5th wave. It paws the ground, then charges. |
 
 Kill animals quickly to build a combo multiplier (up to x5). Eggs restore 20 health. Golden eggs from the bull restore all of it.
+
+---
+
+# Allot budget app
+
+The [`budget/`](budget/) folder holds a separate project: a zero-based budgeting web app with log-in, bank linking through Plaid, and CSV, OFX, QFX and QIF statement import. See [budget/README.md](budget/README.md).
