@@ -41,24 +41,6 @@ export function destroySession(db, token) {
   if (token) db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(token));
 }
 
-// Simple in-memory throttle for login attempts (per IP + email).
-const attempts = new Map();
-export function throttled(key) {
-  const now = Date.now();
-  const a = attempts.get(key);
-  if (!a || now - a.first > 15 * 60_000) return false;
-  return a.count >= 10;
-}
-export function recordFailure(key) {
-  const now = Date.now();
-  const a = attempts.get(key);
-  if (!a || now - a.first > 15 * 60_000) attempts.set(key, { first: now, count: 1 });
-  else a.count++;
-}
-export function clearFailures(key) {
-  attempts.delete(key);
-}
-
 // Symmetric encryption for stored bank access tokens (AES-256-GCM).
 let key;
 export function initSecret(dataDir) {

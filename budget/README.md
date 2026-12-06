@@ -36,6 +36,17 @@ npm test           # run the tests
 
 Data is stored in `budget/data/budget.db`. Set `DATA_DIR` to store it somewhere else.
 
+## Browser-only version (GitHub Pages)
+
+`npm run build:static` builds a version that needs no server into the repo's `allot/` folder. Any static host can serve it, including GitHub Pages.
+
+- It runs the same API code in the browser, using SQLite compiled to WebAssembly ([sql.js](https://github.com/sql-js/sql.js), MIT, included in `web/vendor/`).
+- Your data is saved in the browser's IndexedDB, so it stays on that one device and browser. Passwords are hashed with PBKDF2.
+- **Download backup** and **Restore backup** in the sidebar let you keep a copy or move to another device.
+- Bank linking isn't available in this version, because Plaid needs a server to keep its secret key. File import works.
+
+Rebuild after changing anything in `public/` or `lib/`.
+
 ## Turn on bank linking
 
 1. Create a free account at <https://dashboard.plaid.com> and copy your **client ID** and **secret**.
@@ -78,11 +89,15 @@ Run it behind HTTPS, for example with a reverse proxy such as Caddy or nginx, or
 
 ```
 server.js          HTTP server, routes and API
-lib/db.js          SQLite schema and default categories
+lib/routes.js      the JSON API (shared by the server and the browser-only build)
+lib/schema.js      SQLite schema and default categories
+lib/db.js          opens the database with node:sqlite
 lib/auth.js        password hashing, sessions, token encryption
 lib/budget.js      monthly budget math (rollover, Ready to Assign)
 lib/importers.js   CSV / OFX / QFX / QIF parsers
 lib/plaid.js       Plaid API client
 public/            the web app (plain HTML, CSS and JavaScript)
+web/               browser-only backend + vendored sql.js
+scripts/           build-static.mjs builds the GitHub Pages version
 test/              node:test tests, including a fake Plaid API
 ```

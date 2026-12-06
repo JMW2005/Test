@@ -1,7 +1,6 @@
 // Parsers for bank statement files: CSV, OFX/QFX and QIF.
 // Every parser returns [{ date: 'YYYY-MM-DD', payee, memo, amount (integer cents, negative = outflow), fitid? }]
 
-import crypto from 'node:crypto';
 
 export function detectFormat(filename, content) {
   const ext = String(filename || '').toLowerCase().split('.').pop();
@@ -205,6 +204,19 @@ export function parseQif(content, order = 'auto') {
 
 // ---------- import ids (dedupe) ----------
 
+// Small non-cryptographic string hash (cyrb53), so this file also runs in the browser.
+function hash53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+}
+
 export function assignImportIds(list, prefix = 'file') {
   const seen = new Map();
   return list.map((t) => {
@@ -212,7 +224,7 @@ export function assignImportIds(list, prefix = 'file') {
     const base = `${t.date}|${t.amount}|${(t.payee || '').toLowerCase()}`;
     const n = (seen.get(base) || 0) + 1;
     seen.set(base, n);
-    const h = crypto.createHash('sha1').update(`${base}|${n}`).digest('hex').slice(0, 20);
+    const h = hash53(`${base}|${n}`);
     return { ...t, import_id: `${prefix}:${h}` };
   });
 }

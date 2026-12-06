@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allot — Give every dollar a job</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/sql-wasm.js"></script>
+  <script type="module">
+    import { startLocalBackend } from './local-backend.js';
+    try {
+      window.allotLocal = await startLocalBackend();
+      await import('./app.js');
+    } catch (e) {
+      console.error(e);
+      document.getElementById('app').innerHTML = '<div style="padding:40px;text-align:center;font-family:system-ui">' +
+        '<h3>Allot could not start in this browser</h3><p>It needs IndexedDB and WebAssembly. Private browsing modes sometimes turn these off.</p></div>';
+    }
+  </script>
+</body>
+</html>

@@ -48,14 +48,24 @@ const shortDate = (d) => {
   return new Date(y, m - 1, day).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
 };
 
+// In the static (GitHub Pages) build, window.allotLocal runs the API inside the browser.
+const LOCAL = !!window.allotLocal;
+
 async function api(method, url, body) {
-  const res = await fetch(url, {
-    method,
-    headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    credentials: 'same-origin',
-  });
-  const data = await res.json().catch(() => ({}));
+  let status, data;
+  if (LOCAL) {
+    ({ status, data } = await window.allotLocal(method, url, body));
+  } else {
+    const res = await fetch(url, {
+      method,
+      headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      credentials: 'same-origin',
+    });
+    status = res.status;
+    data = await res.json().catch(() => ({}));
+  }
+  const res = { status, ok: status >= 200 && status < 300 };
   if (res.status === 401 && !url.startsWith('/api/auth')) {
     state.user = null;
     renderAuth('login');
@@ -119,7 +129,7 @@ function renderAuth(mode) {
   const isLogin = mode === 'login';
   $('#app').innerHTML = `
   <div class="auth-wrap"><div class="auth-card">
-    <div class="brand"><img src="/favicon.svg" alt="">Allot</div>
+    <div class="brand"><img src="favicon.svg" alt="">Allot</div>
     <h1>${isLogin ? 'Welcome back' : 'Create your budget'}</h1>
     <p class="lead">${isLogin ? 'Log in to see where your money is going.' : 'Give every dollar a job. It takes about a minute to set up.'}</p>
     <form id="auth-form" novalidate>
@@ -129,6 +139,7 @@ function renderAuth(mode) {
       <div class="error" id="auth-error"></div>
       <button class="btn primary">${isLogin ? 'Log in' : 'Sign up'}</button>
     </form>
+    ${LOCAL ? '<p class="muted small" style="margin-top:14px">🔒 This version stores your budget only in this browser, on this device. Nothing is sent to a server. Use <b>Download backup</b> to keep a copy.</p>' : ''}
     <p class="muted small" style="margin-top:18px;text-align:center">
       ${isLogin ? 'New here? <a href="#" data-mode="register">Create an account</a>' : 'Already have an account? <a href="#" data-mode="login">Log in</a>'}
     </p>
@@ -159,7 +170,7 @@ function renderShell() {
   $('#app').innerHTML = `
   <div class="shell">
     <aside class="sidebar">
-      <div class="brand"><img src="/favicon.svg" alt="">Allot</div>
+      <div class="brand"><img src="favicon.svg" alt="">Allot</div>
       <div class="who" title="${esc(state.user.email)}">${esc(state.user.email)}</div>
       <nav class="nav">
         <a href="#/budget" data-nav="budget">${ICONS.budget}Budget</a>
@@ -169,6 +180,8 @@ function renderShell() {
       <div id="side-accounts"></div>
       <div class="bottom">
         <button class="side-btn" data-action="add-account">+ Add Account</button>
+        ${LOCAL ? `<button class="side-btn" data-action="backup">⬇ Download backup</button>
+        <button class="side-btn" data-action="restore">⬆ Restore backup</button>` : ''}
         <button class="side-btn" data-action="logout">Log out</button>
       </div>
     </aside>
@@ -178,6 +191,8 @@ function renderShell() {
     const a = e.target.closest('[data-action]')?.dataset.action;
     if (a === 'add-account') openAddAccount();
     if (a === 'logout') logout();
+    if (a === 'backup') downloadBackup();
+    if (a === 'restore') restoreBackup();
     if (e.target.closest('a')) $('.shell').classList.remove('nav-open');
   });
 }
@@ -701,7 +716,7 @@ function openAddAccount(welcome = false) {
     <div class="body choice">
       <button data-x="link" ${plaidOn ? '' : 'disabled style="opacity:.6;cursor:default"'}>
         <b>🏦 Link a bank account</b>
-        <span class="muted small">${plaidOn ? 'Connect securely through Plaid. Transactions import automatically.' : 'Not set up on this server yet. An admin needs to add Plaid API keys (see README).'}</span></button>
+        <span class="muted small">${plaidOn ? 'Connect securely through Plaid. Transactions import automatically.' : (LOCAL ? 'Needs the server version of Allot (see README). In this browser-only version, import statement files from your bank instead.' : 'Not set up on this server yet. An admin needs to add Plaid API keys (see README).')}</span></button>
       <button data-x="manual"><b>✍️ Add an account manually</b>
         <span class="muted small">Enter the current balance, then import CSV, OFX, QFX or QIF files from your bank, or type transactions in.</span></button>
     </div>
@@ -1013,6 +1028,34 @@ function attachTips(el) {
     tip.style.top = `${e.clientY - box.top + 12}px`;
   });
   el.addEventListener('mouseleave', () => { tip?.remove(); tip = null; });
+}
+
+// ---------- backups (browser-only version) ----------
+function downloadBackup() {
+  const blob = new Blob([window.allotLocal.exportBytes()], { type: 'application/x-sqlite3' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `allot-backup-${today()}.db`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function restoreBackup() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.db,.sqlite,application/x-sqlite3';
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    if (!(await confirmModal('Restore backup?', 'This replaces everything stored in this browser with the backup file. You will need to log in again.', 'Restore'))) return;
+    try {
+      await window.allotLocal.importBytes(new Uint8Array(await file.arrayBuffer()));
+      state.user = null;
+      renderAuth('login');
+      toast('Backup restored. Log in with the account from the backup.');
+    } catch (e) { fail(new Error('That file is not an Allot backup.')); }
+  };
+  input.click();
 }
 
 // ======================================================================

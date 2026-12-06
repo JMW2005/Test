@@ -15,7 +15,9 @@ export function plaidConfig() {
   return { clientId, secret, env, host: process.env.PLAID_BASE_URL || HOSTS[env] || HOSTS.sandbox };
 }
 
-export class PlaidError extends Error {}
+import { PlaidError } from './routes.js';
+
+export { PlaidError };
 
 async function call(path, body) {
   const cfg = plaidConfig();
