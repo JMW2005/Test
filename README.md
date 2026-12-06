@@ -78,3 +78,11 @@ The game loads more than 1,000 pop-culture prompts from plain-text files in `dee
 Open `deep-cut/bank.html` (the "Prompt bank" link on the game's home screen) to browse every prompt, test guesses, and see mistakes with links to the exact line on GitHub.
 
 The game loads the bank over the web, so play it from GitHub Pages or a local web server (for example `python3 -m http.server` in the repo folder). Opening `index.html` directly from your disk won't load the bank.
+
+---
+
+# Allot budget app
+
+The [`budget/`](budget/) folder holds a separate project: a zero-based budgeting web app with log-in, bank linking through Plaid, and CSV, OFX, QFX and QIF statement import. See [budget/README.md](budget/README.md).
+
+**Use it online:** https://jmw2005.github.io/Test/allot/ (the browser-only version, with data stored in your browser).

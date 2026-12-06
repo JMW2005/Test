@@ -1,0 +1,15 @@
+{
+  "name": "allot-budget",
+  "version": "1.0.0",
+  "description": "Zero-based budgeting app: give every dollar a job, link bank accounts or import statement files.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "build:static": "node scripts/build-static.mjs"
+  }
+}
