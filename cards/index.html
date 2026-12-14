@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Card wallet</title>
-<meta name="claude:search" content="A credit card rewards planner. Pick the cards you hold from a list of popular US cards to see which one earns the most in each spending category, estimate yearly rewards from your spending, track the Chase 5/24 rule by account opening dates, and see every card's credits, perks and insurance. Navy header with a fan of card art, white panels and magenta highlights, like a points and miles wallet organizer.">
+<meta name="claude:search" content="A credit card rewards planner. Pick the cards you hold from a list of popular US cards to see which one earns the most in each spending category, estimate yearly rewards from your spending, track the Chase 5/24 rule by account opening dates, and see every card's credits, perks and insurance. Navy header with a fan of card pictures, white panels and magenta highlights, like a points and miles wallet organizer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,6 +47,9 @@ header p.lead{color:#c3cce3;margin-top:12px;max-width:34em}
 /* card art */
 .cc{aspect-ratio:1.586;border-radius:14px;padding:7% 8%;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
 .cc::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,0) 45%)}
+.cc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.cc.has{background:none!important;box-shadow:none;overflow:visible}
+.cc.has::after,.cc.has>div{visibility:hidden}
 .cc.lt{color:#14181f}
 .cc .is{font-size:12px;font-weight:600;opacity:.85}
 .cc .nm{font:700 clamp(14px,1.6vw,18px)/1.1 "Red Hat Display",sans-serif}
@@ -359,7 +362,17 @@ const unit=(c,v)=>c.cur==='Cash'?v+'%':v+'x';
 const owned=()=>{const ids=new Set();S.wallet.forEach(w=>{if(w.id&&!w.closed&&!w.au&&BYID[w.id])ids.add(w.id)});return [...ids].map(i=>BYID[i])};
 const inWallet=id=>S.wallet.some(w=>w.id===id&&!w.closed);
 function counts(w){if(w.counts!=null)return w.counts;if(w.id){const c=BYID[w.id];return !c.bus||COUNT_BIZ.includes(c.is)}return w.t!=='b'}
-function artHTML(c,extra=''){return `<div class="cc${c.c[2]?' lt':''}" style="background:linear-gradient(135deg,${c.c[0]},${c.c[1]});${extra}"><div class="is">${esc(c.is)}</div><div class="chip"></div><div class="nm">${esc(c.n)}</div></div>`}
+// Card pictures from the Offer Optimist dataset (github.com/andenacitelli/credit-card-bonuses-api).
+// If one fails to load, the drawn card underneath stays visible.
+const IMG_BASE='https://offeroptimist.com/images/';
+const IMG={csp:'chase/sapphire-preferred.png',csr:'chase/sapphire-reserve.png',cfu:'chase/freedom-unlimited.png',cff:'chase/freedom-flex.png',amzn:'chase/amazon-prime.png',cip:'chase/ink-business-preferred.png',cic:'chase/ink-business-cash.png',ciu:'chase/ink-business-unlimited.png',
+ amp:'amex/platinum.webp',amg:'amex/gold.webp',amgr:'amex/green.webp',bcp:'amex/blue-cash-preferred.webp',bce:'amex/blue-cash-everyday.webp',abg:'amex/business-gold.webp',abp:'amex/business-platinum.webp',dgold:'amex/delta-skymiles-gold.jpg',hsurp:'amex/hilton-honors-surpass.jpg',
+ cvx:'capitalone/venture-x.webp',cv:'capitalone/venture-rewards.webp',csav:'capitalone/savor.webp',cqs:'capitalone/quicksilver.webp',
+ cspr:'citi/strata-premier.png',csel:'citi/strata-elite.webp',cdc:'citi/double-cash.png',ccc:'citi/custom-cash.png',
+ disc:'discover/it.webp',wfac:'wellsfargo/active-cash.png',wfag:'wellsfargo/autograph.png',uexp:'chase/united-explorer.png',hyatt:'chase/world-of-hyatt.png',mbb:'chase/marriott-bonvoy-boundless.jpeg'};
+const badImg=new Set();
+document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset.card){badImg.add(t.dataset.card);t.parentNode.classList.remove('has');t.remove()}},true);
+function artHTML(c,extra=''){const im=IMG[c.id]&&!badImg.has(c.id);return `<div class="cc${c.c[2]?' lt':''}${im?' has':''}" style="background:linear-gradient(135deg,${c.c[0]},${c.c[1]});${extra}"><div class="is">${esc(c.is)}</div><div class="chip"></div><div class="nm">${esc(c.n)}</div>${im?`<img src="${IMG_BASE+IMG[c.id]}" alt="${esc(c.is+' '+c.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-card="${c.id}">`:''}</div>`}
 function earnSummary(c){
  const parts=Object.entries(c.r).filter(([k])=>k!=='oth').sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>unit(c,v)+' '+CATS.find(x=>x[0]===k)[1].toLowerCase());
  if(c.flex)parts.unshift(unit(c,c.flex.v)+' top category');
