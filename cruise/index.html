@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Family Cruise · Star of the Seas · Dec 27, 2026 – Jan 3, 2027</title>
+<meta name="description" content="Our family cruise itinerary and onboard reference for Star of the Seas, Dec 27, 2026 – Jan 3, 2027.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚢</text></svg>">
+<style>
+:root{
+  --navy:#0b2545; --navy-2:#13315c; --sea:#1b6ca8; --teal:#0fa3b1; --sand:#f7f3ea;
+  --coral:#f26b4f; --gold:#e8b04b; --ink:#1d2433; --muted:#5b6578; --line:#e3e7ee;
+  --card:#ffffff; --free:#1f8a5b; --extra:#b4542f;
+  --radius:14px; --shadow:0 1px 2px rgba(11,37,69,.06),0 4px 16px rgba(11,37,69,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--sand)}
+a{color:var(--sea)}
+h1,h2,h3{line-height:1.2;color:var(--navy)}
+h2{font-size:1.6rem;margin:0 0 .35rem}
+h3{font-size:1.15rem;margin:1.75rem 0 .6rem}
+p{margin:.4rem 0 .9rem}
+
+/* Hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 45%,var(--sea) 100%);color:#fff;padding:56px 20px 84px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--sand);
+  clip-path:path("M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 C1400,60 1600,0 1800,30 L1800,60 L0,60 Z")}
+.hero .inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#9fd8e0}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.2rem);margin:.4rem 0 .6rem}
+.hero p.lead{max-width:680px;color:#dbe7f3;font-size:1.08rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:28px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;backdrop-filter:blur(4px)}
+.fact .k{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#9fd8e0;font-weight:700}
+.fact .v{font-weight:650;margin-top:4px}
+.countdown{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-weight:750;border-radius:999px;padding:8px 16px}
+
+/* Nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(247,243,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;max-width:1080px;scrollbar-width:none}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:block;white-space:nowrap;text-decoration:none;color:var(--navy);font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+nav.toc a:hover,nav.toc a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+main{max-width:1080px;margin:0 auto;padding:12px 16px 60px}
+section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px clamp(18px,4vw,36px);margin:22px 0}
+.num{display:inline-block;background:var(--teal);color:#fff;font-weight:800;border-radius:8px;padding:1px 9px;margin-right:8px;font-size:.95rem;vertical-align:3px}
+.sub{color:var(--muted)}
+.note{color:var(--muted);font-size:.88rem}
+
+/* Tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:.6rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f4f9;color:var(--navy);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:#fbfcfe}
+td.nw{white-space:nowrap}
+td strong{color:var(--navy)}
+tr.today td{background:#fff6dc !important}
+tr.today td:first-child{box-shadow:inset 4px 0 0 var(--gold)}
+
+.pill{display:inline-block;font-size:.76rem;font-weight:750;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.free{background:#e3f4ea;color:var(--free)}
+.extra{background:#fbe8e0;color:var(--extra)}
+.booked{background:#e2eefb;color:var(--sea)}
+.neutral{background:#eef0f4;color:var(--muted)}
+
+/* Booked cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:.8rem 0 1rem}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:linear-gradient(180deg,#fff,#f8fbff)}
+.card .when{font-size:.8rem;font-weight:750;color:var(--coral);letter-spacing:.06em;text-transform:uppercase}
+.card .what{font-size:1.15rem;font-weight:750;color:var(--navy);margin:4px 0}
+.card .where{color:var(--muted);font-size:.92rem}
+
+/* Itinerary */
+.days{display:grid;gap:14px;margin-top:1rem}
+.day{display:grid;grid-template-columns:96px 1fr;gap:16px;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 3px #fbe7b8}
+.badge{background:var(--navy);color:#fff;border-radius:10px;text-align:center;padding:10px 6px;align-self:start}
+.badge .d{font-size:.7rem;letter-spacing:.14em;color:#9fd8e0;font-weight:800}
+.badge .n{font-size:1.6rem;font-weight:800;line-height:1.1}
+.badge .dt{font-size:.8rem;color:#dbe7f3}
+.day h4{margin:0;font-size:1.08rem;color:var(--navy)}
+.day .hrs{font-size:.86rem;font-weight:700;color:var(--sea)}
+.day ul{margin:.5rem 0 0;padding-left:1.1rem}
+.day li{margin:.2rem 0}
+.star{color:var(--coral);font-weight:700}
+
+ul.checks{padding-left:0;list-style:none}
+ul.checks li{position:relative;padding-left:28px;margin:.5rem 0}
+ul.checks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#e3f4ea;color:var(--free);font-weight:800;font-size:.8rem;display:grid;place-items:center}
+
+.tip{background:#eaf6f8;border-left:4px solid var(--teal);border-radius:10px;padding:14px 18px;margin:1rem 0}
+.tip h4{margin:0 0 .4rem;color:var(--navy)}
+.tip ul{margin:.2rem 0;padding-left:1.1rem}
+.warn{background:#fff4e8;border-left-color:var(--gold)}
+
+.ports{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:1rem}
+.port{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.port header{background:var(--navy);color:#fff;padding:14px 18px}
+.port header .d{color:#9fd8e0;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.port header h4{margin:2px 0 0;color:#fff;font-size:1.15rem}
+.port dl{margin:0;padding:6px 18px 4px;display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+.port dt,.port dd{padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.port dt{font-weight:700;color:var(--muted);font-size:.86rem}
+.port .notes{padding:4px 18px 16px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.two{grid-template-columns:1fr}.day{grid-template-columns:72px 1fr;gap:12px}.badge .n{font-size:1.3rem}}
+
+footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 40px}
+.top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;box-shadow:var(--shadow);font-size:1.2rem;opacity:.9}
+
+@media print{
+  nav.toc,.top,.countdown{display:none}
+  body{background:#fff}
+  section{box-shadow:none;border:1px solid var(--line);break-inside:avoid-page}
+  .hero{padding:24px 20px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .hero::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="inner">
+    <div class="eyebrow">Royal Caribbean · Star of the Seas</div>
+    <h1>Our Family Cruise Itinerary &amp; Onboard Reference</h1>
+    <p class="lead">Everything we need before boarding and while on board: itinerary, reservations, dining, shows, activities, Perfect Day at CocoCay and a deck-by-deck guide to the ship.</p>
+    <div class="facts">
+      <div class="fact"><div class="k">Sail Date</div><div class="v">Sun, Dec 27, 2026 · Boarding 10:30 AM</div></div>
+      <div class="fact"><div class="k">Return</div><div class="v">Sun, Jan 3, 2027</div></div>
+      <div class="fact"><div class="k">Departs</div><div class="v">Port Canaveral, FL · 4:30 PM</div></div>
+      <div class="fact"><div class="k">Ship</div><div class="v">Star of the Seas (Icon Class)</div></div>
+    </div>
+    <div class="countdown" id="countdown" hidden></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#quick">1 · Quick Reference</a></li>
+    <li><a href="#reservations">2 · Reservations</a></li>
+    <li><a href="#board">3 · Before We Board</a></li>
+    <li><a href="#itinerary">4 · Itinerary</a></li>
+    <li><a href="#cococay">5 · CocoCay</a></li>
+    <li><a href="#ports">6 · St. Thomas &amp; St. Maarten</a></li>
+    <li><a href="#dining">7 · Dining</a></li>
+    <li><a href="#shows">8 · Shows</a></li>
+    <li><a href="#activities">9 · Activities</a></li>
+    <li><a href="#decks">10 · Decks</a></li>
+    <li><a href="#money">11 · Money &amp; Good-to-Know</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="quick">
+  <h2><span class="num">1</span>Quick Reference</h2>
+  <p class="sub">Times are local ship time; all-aboard times are usually 30 minutes before departure. Always confirm in the daily Cruise Compass.</p>
+  <h3>Key Times at a Glance</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Day</th><th>Where</th><th>Ship Hours</th><th>All Aboard</th></tr></thead>
+    <tbody>
+      <tr data-date="2026-12-27"><td class="nw"><strong>Sun Dec 27</strong></td><td>Port Canaveral (embark)</td><td>Departs 4:30 PM</td><td>—</td></tr>
+      <tr data-date="2026-12-28"><td class="nw"><strong>Mon Dec 28</strong></td><td>Perfect Day at CocoCay</td><td>7:00 AM – 4:00 PM</td><td>~3:30 PM</td></tr>
+      <tr data-date="2026-12-29"><td class="nw"><strong>Tue Dec 29</strong></td><td>At Sea</td><td>—</td><td>—</td></tr>
+      <tr data-date="2026-12-30"><td class="nw"><strong>Wed Dec 30</strong></td><td>Charlotte Amalie, St. Thomas</td><td>12:30 PM – 8:00 PM</td><td>~7:30 PM</td></tr>
+      <tr data-date="2026-12-31"><td class="nw"><strong>Thu Dec 31</strong></td><td>Philipsburg, St. Maarten</td><td>8:00 AM – 5:00 PM</td><td>~4:30 PM</td></tr>
+      <tr data-date="2027-01-01"><td class="nw"><strong>Fri Jan 1</strong></td><td>At Sea (New Year's Day)</td><td>—</td><td>—</td></tr>
+      <tr data-date="2027-01-02"><td class="nw"><strong>Sat Jan 2</strong></td><td>At Sea</td><td>—</td><td>—</td></tr>
+      <tr data-date="2027-01-03"><td class="nw"><strong>Sun Jan 3</strong></td><td>Port Canaveral (disembark)</td><td>Arrives 6:00 AM</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 2 -->
+<section id="reservations">
+  <h2><span class="num">2</span>Our Reservations &amp; Daily Planner</h2>
+  <h3>Shows &amp; Activities Booked</h3>
+  <div class="cards">
+    <div class="card"><div class="when">Mon Dec 28 · 5:30 PM</div><div class="what">Back to the Future: The Musical</div><div class="where">Royal Theater · 1 hr 50 min · Whole Family</div></div>
+    <div class="card"><div class="when">Tue Dec 29 · 10:00 PM</div><div class="what">Torque</div><div class="where">AquaTheater, Deck 15 · 50 min · Whole Family</div></div>
+    <div class="card"><div class="when">Fri Jan 1 · 7:30 PM</div><div class="what">SOL</div><div class="where">Absolute Zero ice arena · 50 min · Whole Family</div></div>
+  </div>
+
+  <h3>Daily Planner</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Day</th><th>Morning</th><th>Afternoon</th><th>Dinner</th><th>Evening</th></tr></thead>
+    <tbody>
+      <tr data-date="2026-12-27"><td class="nw"><strong>Sun 12/27</strong><br><span class="note">Embark</span></td><td>Travel / check-in</td><td>Board · lunch · explore · muster</td><td>Whenever</td><td>Sail away 4:30 PM</td></tr>
+      <tr data-date="2026-12-28"><td class="nw"><strong>Mon 12/28</strong><br><span class="note">CocoCay</span></td><td>Off the ship early</td><td>Island day</td><td>Eat before or after the 5:30 show</td><td><span class="pill booked">Back to the Future 5:30 PM</span></td></tr>
+      <tr data-date="2026-12-29"><td class="nw"><strong>Tue 12/29</strong><br><span class="note">Sea Day</span></td><td>Behind the Waves 9 AM (Joseph, Jack)</td><td></td><td></td><td><span class="pill booked">Torque 10:00 PM</span></td></tr>
+      <tr data-date="2026-12-30"><td class="nw"><strong>Wed 12/30</strong><br><span class="note">St. Thomas</span></td><td></td><td>Ashore 12:30 PM</td><td></td><td>All aboard ~7:30 PM</td></tr>
+      <tr data-date="2026-12-31"><td class="nw"><strong>Thu 12/31</strong><br><span class="note">St. Maarten</span></td><td>Ashore 8:00 AM</td><td>All aboard ~4:30 PM</td><td></td><td>New Year's Eve on board! 🎉</td></tr>
+      <tr data-date="2027-01-01"><td class="nw"><strong>Fri 1/1</strong><br><span class="note">Sea Day</span></td><td></td><td></td><td></td><td><span class="pill booked">SOL 7:30 PM</span></td></tr>
+      <tr data-date="2027-01-02"><td class="nw"><strong>Sat 1/2</strong><br><span class="note">Sea Day</span></td><td></td><td></td><td></td><td>Pack · bags out tonight</td></tr>
+      <tr data-date="2027-01-03"><td class="nw"><strong>Sun 1/3</strong><br><span class="note">Disembark</span></td><td>Arrive 6:00 AM</td><td>Head home</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section id="board">
+  <h2><span class="num">3</span>Before We Embark</h2>
+  <h3>Embarkation Day · Sun, Dec 27</h3>
+  <ul class="checks">
+    <li>Arrive at our assigned time. Drop checked bags with porters at the curb (tip a few dollars per bag), then go through security and check-in.</li>
+    <li>Pack a day bag with swimsuits, sunscreen, medications, documents, chargers and a change of clothes. Checked bags can take until evening to arrive at rooms.</li>
+    <li>Lunch: Windjammer (Deck 15), Surfside Eatery (Deck 7) and AquaDome Market (Deck 15) are all open and free.</li>
+    <li>Muster drill: watch the safety video in the app, then check in at our assigned muster station before the deadline. It's required before sailing.</li>
+    <li>Cabins open in the early afternoon (announced on board).</li>
+    <li>Sail-away is at 4:30 PM. The Hideaway (Deck 15 aft) or the open decks are great spots to watch.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section id="itinerary">
+  <h2><span class="num">4</span>Day-by-Day Itinerary</h2>
+  <p class="sub">7-Night Eastern Caribbean &amp; Perfect Day Holiday cruise aboard Star of the Seas, round-trip from Port Canaveral (Orlando), Florida. We have nothing booked in port yet except our ship activities below.</p>
+
+  <div class="days">
+    <article class="day" data-date="2026-12-27">
+      <div class="badge"><div class="d">DAY</div><div class="n">1</div><div class="dt">Sun · Dec 27</div></div>
+      <div><h4>Orlando (Port Canaveral), FL</h4><div class="hrs">Departs 4:30 PM</div>
+        <ul><li>Check in at our assigned time; lunch on board while cabins are prepared.</li>
+        <li>Complete the muster check-in; explore the Royal Promenade (Decks 5–6) and Central Park (Deck 8).</li>
+        <li>Sail away at 4:30 PM. First dinner: Main Dining Room or Windjammer.</li></ul></div>
+    </article>
+    <article class="day" data-date="2026-12-28">
+      <div class="badge"><div class="d">DAY</div><div class="n">2</div><div class="dt">Mon · Dec 28</div></div>
+      <div><h4>Perfect Day at CocoCay, Bahamas</h4><div class="hrs">7:00 AM – 4:00 PM</div>
+        <ul><li>Royal Caribbean's private island. See <a href="#cococay">Section 5</a> for the full guide.</li>
+        <li>Get off early (before ~10 AM) for the best chairs. Bring SeaPass cards and towels from the ship.</li>
+        <li>All aboard ~3:30 PM. <span class="star">★ Back to the Future: The Musical at 5:30 PM</span> (Royal Theater), all 11 of us.</li></ul></div>
+    </article>
+    <article class="day" data-date="2026-12-29">
+      <div class="badge"><div class="d">DAY</div><div class="n">3</div><div class="dt">Tue · Dec 29</div></div>
+      <div><h4>Day at Sea</h4><div class="hrs">Star of the Seas</div>
+        <ul><li>Hang out and enjoy activities on board.</li>
+        <li><span class="star">★ Torque at 10:00 PM</span> in the AquaTheater.</li></ul></div>
+    </article>
+    <article class="day" data-date="2026-12-30">
+      <div class="badge"><div class="d">DAY</div><div class="n">4</div><div class="dt">Wed · Dec 30</div></div>
+      <div><h4>Charlotte Amalie, St. Thomas (USVI)</h4><div class="hrs">12:30 PM – 8:00 PM</div>
+        <ul><li>Afternoon/evening port. Explore Charlotte Amalie or ferry to St. John. See <a href="#ports">Section 6</a>.</li>
+        <li>All aboard ~7:30 PM. Late dinner on board.</li></ul></div>
+    </article>
+    <article class="day" data-date="2026-12-31">
+      <div class="badge"><div class="d">DAY</div><div class="n">5</div><div class="dt">Thu · Dec 31</div></div>
+      <div><h4>Philipsburg, St. Maarten</h4><div class="hrs">8:00 AM – 5:00 PM</div>
+        <ul><li>Full day in port. Boardwalk, beach and shopping in Philipsburg. See <a href="#ports">Section 6</a>.</li>
+        <li>All aboard ~4:30 PM. 🎉 New Year's Eve at sea: big countdown party on the Royal Promenade; check the app for events.</li></ul></div>
+    </article>
+    <article class="day" data-date="2027-01-01">
+      <div class="badge"><div class="d">DAY</div><div class="n">6</div><div class="dt">Fri · Jan 1</div></div>
+      <div><h4>Day at Sea · New Year's Day</h4><div class="hrs">Star of the Seas</div>
+        <ul><li>Relaxed day on board: pools, spa, trivia, ice skating sessions.</li>
+        <li><span class="star">★ SOL ice show at 7:30 PM</span> (Absolute Zero).</li></ul></div>
+    </article>
+    <article class="day" data-date="2027-01-02">
+      <div class="badge"><div class="d">DAY</div><div class="n">7</div><div class="dt">Sat · Jan 2</div></div>
+      <div><h4>Day at Sea</h4><div class="hrs">Star of the Seas</div>
+        <ul><li>Last full day. Catch anything we've missed.</li>
+        <li>Pack tonight. Put tagged luggage outside the cabin by the posted deadline, or plan to self-carry off.</li></ul></div>
+    </article>
+    <article class="day" data-date="2027-01-03">
+      <div class="badge"><div class="d">DAY</div><div class="n">8</div><div class="dt">Sun · Jan 3</div></div>
+      <div><h4>Orlando (Port Canaveral), FL</h4><div class="hrs">Arrives 6:00 AM</div>
+        <ul><li>Breakfast, then disembark at our assigned time (self-carry guests can leave first).</li>
+        <li>Keep IDs handy for U.S. Customs (facial recognition).</li></ul></div>
+    </article>
+  </div>
+
+  <h3>Dress Nights</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Night</th><th>What's On</th><th>What to Wear</th></tr></thead>
+    <tbody>
+      <tr data-date="2026-12-27"><td><strong>Day 1 · Sun, Dec 27</strong><br><span class="note">Embarkation Day</span></td><td><strong>Resort Casual</strong>. Sail away at 4:30 PM, then our first dinner on board.</td><td>Sundresses, skirts or nice shorts and chinos with a polo or linen shirt; sandals or boat shoes. Keep this outfit in the carry-on day bag, since checked bags may not reach the cabin before dinner.</td></tr>
+      <tr data-date="2026-12-28"><td><strong>Day 2 · Mon, Dec 28</strong><br><span class="note">Perfect Day at CocoCay</span></td><td><strong>Caribbean Night</strong>. Back to the Future at 5:30 PM.</td><td>Bright island colors and tropical prints: camp or Hawaiian shirts, floral dresses, linen, sandals. Pick something quick to throw on after the beach, because the show is early.</td></tr>
+      <tr data-date="2026-12-29"><td><strong>Day 3 · Tue, Dec 29</strong><br><span class="note">Sea Day</span></td><td><strong>Dress Your Best</strong>. Dinner, then Torque at 10:00 PM in the AquaTheater.</td><td>Men: suit or sport coat, dress shirt and slacks (tie optional). Women: cocktail dress, dressy jumpsuit or skirt and top. Kids: button-down and khakis, or a party dress. Front AquaTheater rows can get splashed, so sit back a bit in nice clothes.</td></tr>
+      <tr data-date="2026-12-30"><td><strong>Day 4 · Wed, Dec 30</strong><br><span class="note">St. Thomas</span></td><td><strong>Millennium Mania (Y2K)</strong>. Late dinner after all aboard ~7:30 PM.</td><td>Early-2000s throwback: denim on denim, velour tracksuits, cargo pants, baby tees, band tees, butterfly clips, bucket hats, tinted sunglasses and chunky sneakers. Lay outfits out before going ashore, since we're back late.</td></tr>
+      <tr data-date="2026-12-31"><td><strong>Day 5 · Thu, Dec 31</strong><br><span class="note">St. Maarten</span></td><td><strong>Latin Night (White Attire)</strong>. New Year's Eve countdown on the Royal Promenade.</td><td>All white: linen shirts and pants, white dresses, jumpsuits or guayaberas; kids in white tees and shorts. Add gold or silver accents for New Year's Eve, and pack a stain-remover pen.</td></tr>
+      <tr data-date="2027-01-01"><td><strong>Day 6 · Fri, Jan 1</strong><br><span class="note">New Year's Day at Sea</span></td><td><strong>Dress Your Best</strong>. SOL ice show at 7:30 PM (Absolute Zero); plan dinner before or after.</td><td>New Year's sparkle: the same dressy level with festive touches (sequins, velvet, metallics, a fun tie or bow tie). The ice arena is chilly, so bring a wrap, cardigan or blazer.</td></tr>
+      <tr data-date="2027-01-02"><td><strong>Day 7 · Sat, Jan 2</strong><br><span class="note">Last Sea Day</span></td><td><strong>Dress Your Best</strong>. Farewell dinner and family photos. Bags go out tonight.</td><td>Dressy but easy: re-wear a Day 3 outfit or go smart-dressy. Pack the formal clothes right after dinner (or keep them in a carry-on) and leave out tomorrow's travel outfit.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tip">
+    <h4>Dress-code tips</h4>
+    <ul>
+      <li>Dress-up starts in the evening (from about 5 PM) in the Main Dining Room and specialty restaurants. The Windjammer and casual spots are fine in regular clothes if anyone wants a night off.</li>
+      <li>Ship photographers set up backdrops on the Royal Promenade on formal nights, so it's a great time for a photo of all 11 of us.</li>
+      <li>Irons and steamers aren't allowed on board. Pack wrinkle-resistant fabrics, hang outfits as soon as bags arrive, or use the ship's pressing service (extra cost).</li>
+      <li>Packing, per person: a resort-casual outfit, a tropical-print outfit, a Y2K outfit, an all-white outfit and two or three dressy outfits (or plan to repeat), plus dress shoes and a light layer.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="cococay">
+  <h2><span class="num">5</span>Perfect Day at CocoCay</h2>
+  <p class="sub">Mon, Dec 28 · 7:00 AM – 4:00 PM · Royal Caribbean's private island in the Berry Islands, Bahamas. Only Royal Caribbean guests are here. The ship docks right at the pier, so you simply walk off. Most of the island is included in the cruise fare; a few areas cost extra.</p>
+
+  <div class="tip">
+    <h4>Quick Tips</h4>
+    <ul>
+      <li>Get off early (before ~10 AM). Oasis Lagoon and Chill Island chairs go first.</li>
+      <li>Bring: SeaPass card (the only way to pay and to re-board), swimsuit, sunscreen, water shoes, hat, ship towels. Leave passports on the ship.</li>
+      <li>Free tram loops the island, but it's only ~15 minutes on foot end to end. Towel exchange stations are around the island.</li>
+      <li>Drink &amp; Wi-Fi packages work on the island. Lockers are free.</li>
+      <li>Waterpark lines are shortest before 10:30 AM and after 2 PM.</li>
+      <li>Back by ~3:30 PM, and we have Back to the Future at 5:30 PM.</li>
+    </ul>
+  </div>
+
+  <h3>Included · Free</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Area</th><th>What It Is</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chill Island</strong></td><td>The classic beach day: the island's main beach with loungers, umbrellas and the Wacky Seagull bar.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>South Beach</strong></td><td>Beach with music, volleyball and games nearby, plus a floating bar (short swim).</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Harbor Beach</strong></td><td>Calm inlet with almost no waves; best for little kids and weaker swimmers.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Breezy Bay</strong></td><td>Beach near the center of the island with sports courts and games.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Cove Beach</strong></td><td>Most remote, quietest beach for getting away from crowds.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Oasis Lagoon</strong></td><td>Huge freshwater pool with a swim-up bar and DJ; pool-party vibe.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Splashaway Bay &amp; Captain Jill's Galleon</strong></td><td>Kids' splash zones near the entrance with small slides, geysers and a pirate-ship playground.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Secret Garden Bar area</strong></td><td>New in 2026: quiet, shady spot to read or nap (drinks extra).</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Chairs, umbrellas, hammocks, towels, lockers, tram</strong></td><td>All complimentary across the free areas.</td><td><span class="pill free">FREE</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Costs Extra</h3>
+  <p class="note">Prices are dynamic and vary by sailing. Examples below were reported for a Star of the Seas sailing in summer 2026 when pre-purchased; check the Cruise Planner for ours. These often sell out, so book ahead.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Experience</th><th>What's Included</th><th>Example Price</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Thrill Waterpark</strong></td><td>13 waterslides incl. Daredevil's Peak (tallest in North America), wave pool, Adventure Pool, Snack Shack food, chairs. Height minimums 42–48".</td><td class="nw"><span class="pill extra">~$104 / person</span></td></tr>
+      <tr><td><strong>Hideaway Beach (18+)</strong></td><td>Adults-only beach with a temperature-controlled pool, DJ, swim-up bar and casual restaurants.</td><td class="nw"><span class="pill extra">~$56 / person</span></td></tr>
+      <tr><td><strong>Coco Beach Club</strong></td><td>Upscale beach club: infinity pool, premium loungers, sit-down lunch (lobster, filet, shrimp). Limited capacity.</td><td class="nw"><span class="pill extra">~$230 / person</span></td></tr>
+      <tr><td><strong>Zip Line</strong></td><td>1,600+ ft course over Thrill Waterpark and Harbor Beach. Closed-toe shoes required.</td><td class="nw"><span class="pill extra">~$63 / person</span></td></tr>
+      <tr><td><strong>Up, Up &amp; Away balloon</strong></td><td>Tethered helium balloon ride up to ~450 ft for island views.</td><td class="nw"><span class="pill extra">~$79 / person</span></td></tr>
+      <tr><td><strong>Cabanas &amp; beach beds</strong></td><td>Private shade for groups (Chill Island, Thrill Waterpark, Hideaway, overwater at Coco Beach Club). A Thrill Waterpark cabana includes park admission for its guests.</td><td><span class="pill extra">~$549 bed · $1,449+ cabana</span></td></tr>
+      <tr><td><strong>Water extras</strong></td><td>Jet skis, snorkel gear, kayaks, floating mats, swimming with pigs.</td><td><span class="pill extra">Varies</span></td></tr>
+      <tr><td><strong>All bars &amp; beer stations</strong></td><td>Bar menu pricing, or covered by a drink package.</td><td><span class="pill extra">À la carte</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Where to Eat on the Island</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Venue</th><th>What's There</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chill Grill</strong></td><td>Buffet-style lunch near Chill Island: burgers, hot dogs, salads and a taco bar.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Skipper's Grill</strong></td><td>Second buffet-style lunch spot with the same kind of menu, closer to the island's entrance.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Snack Shacks (4)</strong></td><td>Grab-and-go snacks. The mozzarella sticks are a cult favorite.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Coco Beach Club restaurant</strong></td><td>Elevated sit-down lunch, only with a Coco Beach Club pass.</td><td><span class="pill neutral">With pass</span></td></tr>
+      <tr><td><strong>Hideaway Beach &amp; Thrill Waterpark eateries</strong></td><td>Food included with those passes.</td><td><span class="pill neutral">With pass</span></td></tr>
+      <tr><td><strong>Bars</strong></td><td>Wacky Seagull (Chill Island), Coconut Willie's &amp; floating bar (South Beach), Oasis Lagoon swim-up bar.</td><td><span class="pill extra">Drinks extra</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section id="ports">
+  <h2><span class="num">6</span>St. Thomas &amp; St. Maarten</h2>
+  <p class="sub">Nothing is booked in port yet. Here's our loose plan for each stop.</p>
+  <div class="ports">
+    <div class="port" data-date="2026-12-30">
+      <header><div class="d">Wed · Dec 30 · 12:30 PM – 8:00 PM</div><h4>Charlotte Amalie, St. Thomas</h4></header>
+      <dl>
+        <dt>All aboard</dt><dd>~7:30 PM (confirm)</dd>
+        <dt>Plan for the day</dt><dd>Still undecided</dd>
+        <dt>Excursion / tour</dt><dd>None</dd>
+        <dt>Transportation</dt><dd>Get a taxi from port to town or walk into town</dd>
+        <dt>Lunch plans</dt><dd>Find somewhere in town to eat.</dd>
+      </dl>
+      <div class="notes"><h4>Notes</h4><p>Explore Charlotte Amalie: Fort Christian, 99 Steps, Blackbeard's Castle, etc.<br><em>Or</em><br>Ferry to St. John and explore the national park.</p></div>
+    </div>
+    <div class="port" data-date="2026-12-31">
+      <header><div class="d">Thu · Dec 31 · 8:00 AM – 5:00 PM</div><h4>Philipsburg, St. Maarten</h4></header>
+      <dl>
+        <dt>All aboard</dt><dd>~4:30 PM (confirm)</dd>
+        <dt>Plan for the day</dt><dd>Explore the boardwalk in Philipsburg, relax at the beach, shop, and eat</dd>
+        <dt>Excursion / tour</dt><dd>None</dd>
+        <dt>Transportation</dt><dd>Water taxi</dd>
+        <dt>Lunch plans</dt><dd>Eat somewhere on the boardwalk</dd>
+      </dl>
+      <div class="notes"><h4>Notes</h4><p>Lots to do on the boardwalk: free beach, shops to walk through, and restaurants to grab a bite at. We could possibly go see the planes land at the runway by the beach.</p></div>
+    </div>
+  </div>
+  <div class="tip warn">
+    <h4>Port-Day Reminders</h4>
+    <ul>
+      <li>Bring SeaPass card + photo ID to get off and back on the ship. St. Maarten is a foreign port, so bring passports if you have them.</li>
+      <li>St. Maarten is on Atlantic Time (one hour ahead of Florida). Watch the ship's clock.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="dining">
+  <h2><span class="num">7</span>Ship Dining</h2>
+  <p class="sub">Star of the Seas has 40+ places to eat and drink. Plenty is included in the cruise fare; specialty restaurants cost extra (an 18% gratuity is added to paid meals). Hours below are typical and change by day, so check the app.</p>
+
+  <h3>Complimentary (Included in Cruise Fare)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Venue</th><th>Deck</th><th>What It Is</th><th>Typical Hours</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Main Dining Room</strong></td><td class="nw">3–5</td><td>Three-level sit-down restaurant with a themed dinner menu each night (Italian, Caribbean, Mexican, formal "Royal Night" and more). Kids' menu.</td><td>Breakfast; sea-day lunch/brunch; dinner</td></tr>
+      <tr><td><strong>Windjammer Marketplace</strong></td><td class="nw">15 aft</td><td>The main buffet: huge variety, omelet station, themed dinner nights.</td><td class="nw">~6:30 AM – 9 PM</td></tr>
+      <tr><td><strong>Surfside Eatery</strong></td><td>7</td><td>Family buffet in Surfside with kid favorites and grown-up options.</td><td>B · L · D</td></tr>
+      <tr><td><strong>AquaDome Market</strong></td><td class="nw">15 fwd</td><td>Food hall: Pig Out BBQ, Mai Thai, La Cocinita (Latin), Feta Mediterranean, Crème de la Crêpe.</td><td class="nw">~10:30 AM – midnight</td></tr>
+      <tr><td><strong>Sorrento's</strong></td><td>5</td><td>Pizza by the slice: cheese, pepperoni and daily specialty pies.</td><td class="nw">~11:30 AM – 3 AM</td></tr>
+      <tr><td><strong>Pearl Café</strong></td><td>6</td><td>Pastries, sandwiches, salads, desserts; free coffee &amp; tea station.</td><td>24 hours</td></tr>
+      <tr><td><strong>Park Café</strong></td><td>8</td><td>Breakfast sandwiches, salads, paninis, the famous Kummelweck roast beef.</td><td class="nw">~7 AM – 5:30 PM</td></tr>
+      <tr><td><strong>Surfside Bites</strong></td><td>7</td><td>Takeout window: popcorn chicken, hot dogs, burgers, churros.</td><td class="nw">~11 AM – 6 PM</td></tr>
+      <tr><td><strong>El Loco Fresh</strong></td><td>15</td><td>Tacos, burritos, quesadillas, nachos with a salsa bar.</td><td class="nw">~11 AM – 6 PM</td></tr>
+      <tr><td><strong>Basecamp</strong></td><td>16</td><td>Thrill Island grill: smash burgers, chicken tenders, pretzel bites, tots.</td><td class="nw">~11 AM – 8 PM</td></tr>
+      <tr><td><strong>Sprinkles</strong></td><td class="nw">7 &amp; 15</td><td>Soft-serve ice cream.</td><td class="nw">~10 AM – 10 PM</td></tr>
+      <tr><td><strong>Vitality Café</strong></td><td>14</td><td>Light healthy bites (smoothies &amp; juices cost extra).</td><td class="nw">~6:30 AM – 7 PM</td></tr>
+      <tr><td><strong>Room Service: continental breakfast</strong></td><td>—</td><td>Free continental breakfast delivered to the cabin.</td><td class="nw">~6 – 11 AM</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Specialty (Extra Cost)</h3>
+  <p class="note">Prices are approximate per-person onboard prices reported for Star of the Seas; pre-cruise sales and dining packages are usually cheaper. Reserve in the app; popular times fill fast.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Restaurant</th><th>Deck</th><th>Cuisine / Experience</th><th>Approx. Price</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chops Grille</strong></td><td>8</td><td>Royal Caribbean's signature steakhouse.</td><td>$70 dinner · $30 lunch</td></tr>
+      <tr><td><strong>Izumi Hibachi &amp; Sushi</strong></td><td>8</td><td>Teppanyaki show cooking (set 4-course) or à-la-carte / prix-fixe sushi.</td><td>Hibachi $70 · Sushi ~$40</td></tr>
+      <tr><td><strong>Izumi in the Park</strong></td><td>8</td><td>Takeout window: sushi rolls, dumplings, karaage, Japanese bubble cones.</td><td>À la carte</td></tr>
+      <tr><td><strong>Lincoln Park Supper Club</strong></td><td>8</td><td>1930s Chicago supper club with live jazz and paired cocktails; 2–3 hrs; jacket required for men. Exclusive to Star.</td><td>~$200 incl. cocktails</td></tr>
+      <tr><td><strong>Giovanni's Italian Kitchen</strong></td><td>6</td><td>Family-style Italian: pasta, wood-fired pizza; wine bar next door.</td><td>$55 dinner · $25 lunch</td></tr>
+      <tr><td><strong>Hooked Seafood</strong></td><td>15</td><td>New England seafood with ocean views over the AquaDome.</td><td>$65 dinner · $25 lunch</td></tr>
+      <tr><td><strong>Chef's Table</strong></td><td>15</td><td>Multi-course paired dinner with the chef, early seating.</td><td>~$110</td></tr>
+      <tr><td><strong>Celebration Table</strong></td><td>15</td><td>Private family-style dining room for groups (great for our size).</td><td>Group price</td></tr>
+      <tr><td><strong>Pier 7</strong></td><td>7</td><td>Casual California-style brunch &amp; dinner in Surfside. Kids under 12 reportedly eat free.</td><td>$25 dinner · $15 brunch</td></tr>
+      <tr><td><strong>Playmakers Sports Bar &amp; Arcade</strong></td><td>6</td><td>Wings, nachos, burgers; dozens of TVs; arcade games.</td><td>À la carte</td></tr>
+      <tr><td><strong>Desserted Milkshake Bar</strong></td><td>16</td><td>Over-the-top milkshakes (boozy options too) and floats.</td><td>$7 – $18</td></tr>
+      <tr><td><strong>Starbucks · Sugar Beach</strong></td><td class="nw">5 · 7</td><td>Specialty coffee; candy shop.</td><td>À la carte</td></tr>
+      <tr><td><strong>Room Service (all other orders)</strong></td><td>—</td><td>24-hour menu, order by phone or TV.</td><td>$7.95 fee + gratuity</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Suite guests also have Coastal Kitchen (Deck 17). Dinner seatings in the Main Dining Room are roughly 5:00, 6:45, 7:30 and 8:30 PM; My Time Dining guests can pre-reserve times in the app.</p>
+</section>
+
+<!-- 8 -->
+<section id="shows">
+  <h2><span class="num">8</span>Shows &amp; Entertainment</h2>
+  <p class="sub">All shows are included in the cruise fare. Headline shows need a (free) reservation in the app; without one, join the standby line about 15 minutes before showtime.</p>
+
+  <h3>Headline Shows</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Show</th><th>Venue</th><th>What to Expect</th><th>Our Reservation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Back to the Future: The Musical</strong></td><td>Royal Theater (Royal Promenade)</td><td>The Broadway/West End musical: DeLorean, time travel, big effects, largest orchestra at sea.</td><td><span class="pill booked">Mon 12/28 · 5:30 PM</span></td></tr>
+      <tr><td><strong>Torque</strong></td><td>AquaTheater, AquaDome (Deck 15)</td><td>High-octane aqua show: high divers, synchronized swimmers, slackliners.</td><td><span class="pill booked">Tue 12/29 · 10:00 PM</span></td></tr>
+      <tr><td><strong>SOL</strong></td><td>Absolute Zero ice arena</td><td>Ice show following the sun's path, with the fleet's largest skating cast.</td><td><span class="pill booked">Fri 1/1 · 7:30 PM</span></td></tr>
+      <tr><td><strong>Pirates &amp; Mermaids</strong></td><td>AquaTheater, AquaDome (Deck 15)</td><td>Family-friendly aqua show with diving, artistic swimming and comedy.</td><td><span class="pill neutral">Not booked</span></td></tr>
+      <tr><td><strong>Create</strong></td><td>Royal Theater</td><td>Original production following a curious robot, KRE-8, through song, dance and visual art.</td><td><span class="pill neutral">Not booked</span></td></tr>
+      <tr><td><strong>Ocean Odyssey</strong></td><td>Royal Promenade (Deck 5)</td><td>Parade with King Atlantis and casts from the theater, AquaTheater and ice shows.</td><td><span class="pill neutral">No reservation</span></td></tr>
+      <tr><td><strong>Comedy</strong></td><td>The Attic (Deck 6)</td><td>Stand-up comedy: family-friendly shows and adults-only late shows.</td><td><span class="pill neutral">Not booked</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Not every show runs on every sailing; our sailing's lineup appears in the app's planner.</p>
+
+  <h3>Live Music, Bars &amp; Nightlife</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Venue</th><th>Deck</th><th>Vibe</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Music Hall</strong></td><td>3–4</td><td>Two-level venue with rock &amp; pop tribute bands.</td></tr>
+      <tr><td><strong>Casino Royale</strong></td><td>4</td><td>Slots and table games (18+ at sea).</td></tr>
+      <tr><td><strong>1400 Lobby Bar · Thorn &amp; Thistle Pub</strong></td><td>5</td><td>Craft cocktails in the lobby; pub with sing-along live music.</td></tr>
+      <tr><td><strong>Spotlight Karaoke</strong></td><td>5</td><td>Private-room and open karaoke.</td></tr>
+      <tr><td><strong>Dueling Pianos</strong></td><td>6</td><td>Request-driven piano battle, very fun with a big group.</td></tr>
+      <tr><td><strong>Boleros</strong></td><td>6</td><td>Latin music and salsa dancing.</td></tr>
+      <tr><td><strong>Schooner Bar · Crown Lounge</strong></td><td>6</td><td>Classic nautical piano bar; lounge for events.</td></tr>
+      <tr><td><strong>The Lemon Post</strong></td><td>7</td><td>Surfside bar with separate kids' mocktail menu.</td></tr>
+      <tr><td><strong>Lou's Jazz 'n Blues · Trellis Bar</strong></td><td>8</td><td>Live jazz and blues in Central Park; garden bar.</td></tr>
+      <tr><td><strong>The Overlook</strong></td><td class="nw">14–15 fwd</td><td>Panoramic AquaDome lounge, often with harp/acoustic music.</td></tr>
+      <tr><td><strong>Lime &amp; Coconut · Swim &amp; Tonic</strong></td><td class="nw">15–16</td><td>Pool-deck bars on Chill Island, including the swim-up bar.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 9 -->
+<section id="activities">
+  <h2><span class="num">9</span>Activities On Board</h2>
+
+  <h3>Water &amp; Thrills</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Activity</th><th>Deck</th><th>Details</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Category 6 Waterpark</strong></td><td class="nw">16–20</td><td>Largest waterpark at sea: 6 slides including Pressure Drop (open freefall), Frightening Bolt, family raft slides and mat racers. Height minimums apply.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>FlowRider surf simulator</strong></td><td>16</td><td>Bodyboard or stand-up surf; waiver and minimum height required.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Crown's Edge</strong></td><td>16</td><td>Part ropes course, part thrill ride: walk the edge 154 ft above the ocean.</td><td><span class="pill extra">$ EXTRA</span></td></tr>
+      <tr><td><strong>Adrenaline Peak climbing wall</strong></td><td>16</td><td>Rock wall with racing lanes and big views.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Lost Dunes mini golf</strong></td><td>16</td><td>Desert-themed mini golf course.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Sports Court</strong></td><td>17</td><td>Basketball, pickleball, soccer.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Chill Island pools</strong></td><td class="nw">15–17</td><td>Royal Bay Pool (largest at sea), Cove Pool, Swim &amp; Tonic swim-up bar, whirlpools.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>The Hideaway</strong></td><td class="nw">15 aft</td><td>Beach-club-style deck with a suspended infinity pool and DJ.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Cloud 17 (adults only)</strong></td><td>17</td><td>Quiet adults-only pool retreat with its own bar.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Absolute Zero ice skating</strong></td><td>4–5</td><td>Open skate sessions on certain days; check the app.</td><td><span class="pill free">FREE</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Kids, Teens &amp; Families</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Activity</th><th>Deck</th><th>Details</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Surfside neighborhood</strong></td><td>7</td><td>Family zone: Splashaway Bay splash park, Water's Edge pool, Playscape playground, carousel.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Adventure Ocean</strong></td><td>6</td><td>Supervised kids' club (ages 3–12). Star-exclusive "Find My Kid" shows your child's location in the app.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Social020</strong></td><td>6</td><td>Teen hangout (ages 13–17) with games and events.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Royal Babies &amp; Tots nursery</strong></td><td>7</td><td>Under-3s nursery.</td><td><span class="pill extra">Hourly</span></td></tr>
+      <tr><td><strong>Arcades</strong></td><td>6–7</td><td>Surfside arcade and Playmakers arcade games.</td><td><span class="pill extra">Pay per play</span></td></tr>
+      <tr><td><strong>Escape Room</strong></td><td>6</td><td>Timed puzzle room, fun for a team of us.</td><td><span class="pill extra">$ EXTRA</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Relax &amp; Everything Else</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Activity</th><th>Deck</th><th>Details</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Vitality Spa &amp; salon</strong></td><td class="nw">12–14</td><td>Massages, facials, thermal suite, hair &amp; nails.</td><td><span class="pill extra">$ EXTRA</span></td></tr>
+      <tr><td><strong>Fitness Center</strong></td><td>5–6</td><td>Gym access free; most classes and personal training extra.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Daily activities</strong></td><td>Various</td><td>Trivia, game shows, dance classes, scavenger hunts. See the daily schedule in the app.</td><td><span class="pill free">FREE</span></td></tr>
+      <tr><td><strong>Bingo, wine &amp; spirits tastings</strong></td><td>Various</td><td>Scheduled events.</td><td><span class="pill extra">$ EXTRA</span></td></tr>
+      <tr><td><strong>Shopping &amp; art</strong></td><td>5, 8</td><td>Royal Promenade and Central Park boutiques.</td><td><span class="pill neutral">Shopping</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="decks">
+  <h2><span class="num">10</span>Deck-by-Deck Guide</h2>
+  <p class="sub">Star of the Seas has 20 guest decks organized into eight "neighborhoods." Elevators are destination-dispatch: tap your deck on the panel outside and it assigns you an elevator (there are no buttons inside). FWD = front of ship, AFT = back.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Deck</th><th>Neighborhood</th><th>Major Things on This Deck</th></tr></thead>
+    <tbody>
+      <tr><td><strong>20</strong></td><td>Thrill Island</td><td>Top of the Category 6 waterpark slide towers.</td></tr>
+      <tr><td><strong>19</strong></td><td>Suite</td><td>The Grove sun deck (suite guests only).</td></tr>
+      <tr><td><strong>18</strong></td><td>Suite</td><td>Suites; The Grove sun deck and pool (suite guests only).</td></tr>
+      <tr><td><strong>17</strong></td><td>Chill Island · Suite</td><td>Cloud 17 pool &amp; bar; Sports Court; Coastal Kitchen (suites); Chill Island upper deck; suites.</td></tr>
+      <tr><td><strong>16</strong></td><td>Thrill Island · Chill Island</td><td>Category 6 entrance, FlowRider, Crown's Edge, Adrenaline Peak climbing wall, Lost Dunes mini golf, Basecamp &amp; bar, Desserted milkshakes; Swim &amp; Tonic; suites.</td></tr>
+      <tr><td><strong>15</strong></td><td>AquaDome · Chill Island · Hideaway</td><td><strong>FWD:</strong> AquaDome: AquaTheater, AquaDome Market food hall, Hooked Seafood, Chef's/Celebration Table, Rye &amp; Bean coffee, Overlook pods. <strong>MID:</strong> Royal Bay &amp; Cove pools, Lime &amp; Coconut, El Loco Fresh, Sprinkles, whirlpools. <strong>AFT:</strong> Windjammer Marketplace, The Hideaway adults-only pool &amp; bar.</td></tr>
+      <tr><td><strong>14</strong></td><td>AquaDome · Spa</td><td>The Overlook lounge (FWD); Vitality Spa (upper), Vitality Café, salon; cabins.</td></tr>
+      <tr><td><strong>12</strong></td><td>—</td><td>Cabins; Vitality Spa (lower); Bridge. (There is no Deck 13.)</td></tr>
+      <tr><td><strong>9–11</strong></td><td>—</td><td>Cabins only (many overlook Central Park or Surfside).</td></tr>
+      <tr><td><strong>8</strong></td><td>Central Park</td><td>Open-air park with specialty dining: Chops Grille, Izumi Hibachi &amp; Sushi, Izumi in the Park, Lincoln Park Supper Club; Park Café, Trellis Bar, Lou's Jazz 'n Blues, boutiques; cabins.</td></tr>
+      <tr><td><strong>7</strong></td><td>Surfside</td><td>Family neighborhood: Surfside Eatery, Surfside Bites, Pier 7, Sugar Beach, The Lemon Post, Splashaway Bay, Water's Edge pool, Playscape, carousel, arcade, Sprinkles, nursery; cabins.</td></tr>
+      <tr><td><strong>6</strong></td><td>Royal Promenade (upper)</td><td>Pearl Café, Giovanni's Italian Kitchen &amp; Wine Bar, Playmakers, Dueling Pianos, Boleros, Schooner Bar, Crown Lounge, The Attic comedy club, Escape Room, Adventure Ocean, Social020, fitness center (upper).</td></tr>
+      <tr><td><strong>5</strong></td><td>Royal Promenade (lower)</td><td>Guest Services &amp; Shore Excursions desk, Sorrento's, Starbucks, 1400 Lobby Bar, Thorn &amp; Thistle, Spotlight Karaoke, The Pearl, shops, Main Dining Room (upper), Royal Theater (balcony), Absolute Zero, Fitness Center (FWD), outdoor jogging promenade.</td></tr>
+      <tr><td><strong>4</strong></td><td>—</td><td>Main Dining Room, Casino Royale, Music Hall (upper), Royal Theater (orchestra), Absolute Zero ice arena; cabins.</td></tr>
+      <tr><td><strong>3</strong></td><td>—</td><td>Main Dining Room (lower), Music Hall (lower), Medical Center, Conference Center; cabins.</td></tr>
+      <tr><td><strong>2</strong></td><td>—</td><td>Gangway / tender embarkation (no public venues).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><h4>Tip</h4><p style="margin:0">The midship-aft staircase links the Royal Promenade (5–6), Surfside (7) and Central Park (8). It's the quickest way between them.</p></div>
+</section>
+
+<!-- 11 -->
+<section id="money">
+  <h2><span class="num">11</span>Money, Drinks, Wi-Fi &amp; Good-to-Know</h2>
+  <h3>Paying on Board</h3>
+  <ul class="checks">
+    <li><strong>SeaPass card / app = everything.</strong> It's your room key, ID, and charge card on the ship and at CocoCay. Cash isn't used on board (except tipping).</li>
+    <li>Gratuities are added automatically per guest, per day. An 18% gratuity is added to drinks, specialty dining and spa.</li>
+    <li>Check your folio in the app during the cruise to avoid surprises at the end.</li>
+  </ul>
+
+  <h3>What's Included vs. Extra</h3>
+  <div class="tw"><table>
+    <thead><tr><th><span class="pill free">Included</span></th><th><span class="pill extra">Extra Cost</span></th></tr></thead>
+    <tbody>
+      <tr><td>Main Dining Room, Windjammer &amp; casual venues (<a href="#dining">Section 7</a>)</td><td>Specialty restaurants, Starbucks, room-service fee</td></tr>
+      <tr><td>All shows, live music and most entertainment</td><td>Casino, bingo, tastings, Escape Room, arcades</td></tr>
+      <tr><td>Pools, waterslides, FlowRider, climbing wall, mini golf</td><td>Crown's Edge, spa, most fitness classes</td></tr>
+      <tr><td>Tap water, basic coffee &amp; tea, iced tea, some juices</td><td>Soda, alcohol, specialty coffee, bottled water</td></tr>
+      <tr><td>Kids' clubs (ages 3–17)</td><td>Nursery, Wi-Fi, shore excursions, photos</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Disembarkation · Sun, Jan 3</h3>
+  <ul class="checks">
+    <li>Saturday night: place tagged checked bags outside the cabin before the posted deadline. Keep IDs, meds and a change of clothes with you.</li>
+    <li>Or self-carry all luggage and walk off first, the fastest option if everyone can manage their bags.</li>
+    <li>Ship arrives 6:00 AM; disembarkation typically runs from about 6:30–9:30 AM by assigned time. Breakfast is served on board.</li>
+    <li>U.S. Customs uses facial recognition, so have IDs ready.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>Our Family Cruise Guide · Royal Caribbean · Star of the Seas · Dec 27, 2026 – Jan 3, 2027</footer>
+<a class="top" href="#top" aria-label="Back to top">↑</a>
+
+<script>
+(function(){
+  // Local date as YYYY-MM-DD
+  var now = new Date();
+  var pad = function(n){return n<10?'0'+n:''+n};
+  var today = now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+
+  // Highlight today's rows/cards during the cruise
+  document.querySelectorAll('[data-date="'+today+'"]').forEach(function(el){ el.classList.add('today'); });
+
+  // Countdown / status pill
+  var cd = document.getElementById('countdown');
+  var sail = new Date(2026, 11, 27);
+  var home = new Date(2027, 0, 3);
+  var dayMs = 86400000;
+  var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((sail - start) / dayMs);
+  if (days > 1) cd.textContent = '🚢 ' + days + ' days until we sail!';
+  else if (days === 1) cd.textContent = '🚢 We sail tomorrow!';
+  else if (start <= home) {
+    var n = Math.round((start - sail) / dayMs) + 1;
+    cd.innerHTML = '🌴 Today is Day ' + n + ' of 8 · <a href="#itinerary" style="color:inherit">see today\u2019s plan</a>';
+  }
+  if (cd.textContent) cd.hidden = false;
+
+  // Active nav link while scrolling
+  var links = document.querySelectorAll('nav.toc a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(a){ a.classList.remove('active'); });
+          var a = map[e.target.id];
+          if (a) { a.classList.add('active'); var ul = a.closest('ul'); ul.scrollLeft = a.parentNode.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2; }
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main section').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
