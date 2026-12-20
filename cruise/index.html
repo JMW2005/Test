@@ -124,12 +124,22 @@ dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-hei
 dialog.lightbox::backdrop{background:rgba(5,15,30,.88)}
 dialog.lightbox img{max-width:94vw;max-height:84vh;display:block;border-radius:10px;margin:0 auto}
 dialog.lightbox p{color:#fff;text-align:center;margin:.6rem 0 0;font-weight:600}
-dialog.lightbox button{position:fixed;top:14px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
+dialog.lightbox button{position:fixed;z-index:2;top:14px;right:16px;background:rgba(11,37,69,.9);box-shadow:0 2px 8px rgba(0,0,0,.3);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
 .deckwrap{display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:start}
 .deckwrap figure{margin:.6rem 0 0;position:sticky;top:70px}
 .deckwrap figure img{width:100%;border-radius:12px;display:block;cursor:zoom-in}
 .deckwrap figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;text-align:center}
 @media (max-width:860px){.deckwrap{grid-template-columns:1fr}.deckwrap figure{display:none}}
+
+/* Deck plans strip */
+.deckstrip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin-top:.6rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.deckstrip button{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 10px 6px;cursor:zoom-in;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:var(--navy)}
+.deckstrip button:hover{border-color:var(--teal);box-shadow:var(--shadow)}
+.deckstrip img{height:300px;width:auto;display:block}
+.deckstrip span{font-weight:750;font-size:.86rem}
+dialog.lightbox.tallview{overflow:auto;max-height:94vh}
+dialog.lightbox.tallview img{max-height:none;width:min(92vw,640px);background:#fff}
+.decklink{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 40px}
 .top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;box-shadow:var(--shadow);font-size:1.2rem;opacity:.9}
 
@@ -190,6 +200,29 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
     <figure class="wide"><img src="images/central-park.jpg" alt="Central Park neighborhood on Deck 8, an open-air garden lined with balcony cabins" loading="lazy"><figcaption>Central Park (Deck 8)</figcaption></figure>
     <figure class="wide"><img src="images/night-at-sea.jpg" alt="Star of the Seas lit up at night with the glowing AquaDome at the front" loading="lazy"><figcaption>The AquaDome lit up at night</figcaption></figure>
     <figure class="wide"><img src="images/side-view.jpg" alt="Side view of Star of the Seas sailing along a coastline" loading="lazy"><figcaption>All 20 decks</figcaption></figure>
+  </div>
+
+  <h3>Deck Plans</h3>
+  <p class="note">Every deck, top to bottom. Front of the ship (FWD) is at the top of each plan. Swipe sideways for more, and tap a deck to open it full size (pinch to zoom on a phone). There is no Deck 13. Source: Royal Caribbean's Star of the Seas deck plans (Profile 2296).</p>
+  <div class="deckstrip">
+    <button type="button" data-full="images/decks/deck-20.jpg" data-deck="20"><img src="images/decks/deck-20-thumb.jpg" alt="Deck 20 plan" loading="lazy"><span>Deck 20</span></button>
+    <button type="button" data-full="images/decks/deck-19.jpg" data-deck="19"><img src="images/decks/deck-19-thumb.jpg" alt="Deck 19 plan" loading="lazy"><span>Deck 19</span></button>
+    <button type="button" data-full="images/decks/deck-18.jpg" data-deck="18"><img src="images/decks/deck-18-thumb.jpg" alt="Deck 18 plan" loading="lazy"><span>Deck 18</span></button>
+    <button type="button" data-full="images/decks/deck-17.jpg" data-deck="17"><img src="images/decks/deck-17-thumb.jpg" alt="Deck 17 plan" loading="lazy"><span>Deck 17</span></button>
+    <button type="button" data-full="images/decks/deck-16.jpg" data-deck="16"><img src="images/decks/deck-16-thumb.jpg" alt="Deck 16 plan" loading="lazy"><span>Deck 16</span></button>
+    <button type="button" data-full="images/decks/deck-15.jpg" data-deck="15"><img src="images/decks/deck-15-thumb.jpg" alt="Deck 15 plan" loading="lazy"><span>Deck 15</span></button>
+    <button type="button" data-full="images/decks/deck-14.jpg" data-deck="14"><img src="images/decks/deck-14-thumb.jpg" alt="Deck 14 plan" loading="lazy"><span>Deck 14</span></button>
+    <button type="button" data-full="images/decks/deck-12.jpg" data-deck="12"><img src="images/decks/deck-12-thumb.jpg" alt="Deck 12 plan" loading="lazy"><span>Deck 12</span></button>
+    <button type="button" data-full="images/decks/deck-11.jpg" data-deck="11"><img src="images/decks/deck-11-thumb.jpg" alt="Deck 11 plan" loading="lazy"><span>Deck 11</span></button>
+    <button type="button" data-full="images/decks/deck-10.jpg" data-deck="10"><img src="images/decks/deck-10-thumb.jpg" alt="Deck 10 plan" loading="lazy"><span>Deck 10</span></button>
+    <button type="button" data-full="images/decks/deck-9.jpg" data-deck="9"><img src="images/decks/deck-9-thumb.jpg" alt="Deck 9 plan" loading="lazy"><span>Deck 9</span></button>
+    <button type="button" data-full="images/decks/deck-8.jpg" data-deck="8"><img src="images/decks/deck-8-thumb.jpg" alt="Deck 8 plan" loading="lazy"><span>Deck 8</span></button>
+    <button type="button" data-full="images/decks/deck-7.jpg" data-deck="7"><img src="images/decks/deck-7-thumb.jpg" alt="Deck 7 plan" loading="lazy"><span>Deck 7</span></button>
+    <button type="button" data-full="images/decks/deck-6.jpg" data-deck="6"><img src="images/decks/deck-6-thumb.jpg" alt="Deck 6 plan" loading="lazy"><span>Deck 6</span></button>
+    <button type="button" data-full="images/decks/deck-5.jpg" data-deck="5"><img src="images/decks/deck-5-thumb.jpg" alt="Deck 5 plan" loading="lazy"><span>Deck 5</span></button>
+    <button type="button" data-full="images/decks/deck-4.jpg" data-deck="4"><img src="images/decks/deck-4-thumb.jpg" alt="Deck 4 plan" loading="lazy"><span>Deck 4</span></button>
+    <button type="button" data-full="images/decks/deck-3.jpg" data-deck="3"><img src="images/decks/deck-3-thumb.jpg" alt="Deck 3 plan" loading="lazy"><span>Deck 3</span></button>
+    <button type="button" data-full="images/decks/deck-2.jpg" data-deck="2"><img src="images/decks/deck-2-thumb.jpg" alt="Deck 2 plan" loading="lazy"><span>Deck 2</span></button>
   </div>
 </section>
 
@@ -573,7 +606,7 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
 <!-- 10 -->
 <section id="decks">
   <h2><span class="num">10</span>Deck-by-Deck Guide</h2>
-  <p class="sub">Star of the Seas has 20 guest decks organized into eight "neighborhoods." Elevators are destination-dispatch: tap your deck on the panel outside and it assigns you an elevator (there are no buttons inside). FWD = front of ship, AFT = back.</p>
+  <p class="sub">Tap a deck number to open its deck plan. Star of the Seas has 20 guest decks organized into eight "neighborhoods." Elevators are destination-dispatch: tap your deck on the panel outside and it assigns you an elevator (there are no buttons inside). FWD = front of ship, AFT = back.</p>
   <div class="deckwrap"><div>
   <div class="tw"><table>
     <thead><tr><th>Deck</th><th>Neighborhood</th><th>Major Things on This Deck</th></tr></thead>
@@ -692,7 +725,28 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
         lb.showModal();
       });
     });
-    lb.addEventListener('click', function(){ lb.close(); });
+    lb.addEventListener('click', function(e){
+      if (!lb.classList.contains('tallview') || e.target === lb || e.target.tagName === 'BUTTON') lb.close();
+    });
+    lb.addEventListener('close', function(){ lb.classList.remove('tallview'); });
+    var openDeck = function(d){
+      lbImg.src = 'images/decks/deck-' + d + '.jpg'; lbImg.alt = 'Deck ' + d + ' plan';
+      lbCap.textContent = 'Deck ' + d;
+      lb.classList.add('tallview'); lb.showModal(); lb.scrollTop = 0;
+    };
+    document.querySelectorAll('.deckstrip button').forEach(function(b){
+      b.addEventListener('click', function(){ openDeck(b.dataset.deck); });
+    });
+    // Deck numbers in the deck guide open their plans
+    var have = {}; document.querySelectorAll('.deckstrip button').forEach(function(b){ have[b.dataset.deck] = 1; });
+    document.querySelectorAll('#decks tbody tr td:first-child strong').forEach(function(el){
+      var d = el.textContent.trim();
+      if (have[d]) {
+        el.classList.add('decklink'); el.setAttribute('role','button'); el.tabIndex = 0;
+        el.addEventListener('click', function(){ openDeck(d); });
+        el.addEventListener('keydown', function(e){ if (e.key === 'Enter') openDeck(d); });
+      }
+    });
   }
 })();
 </script>
