@@ -23,7 +23,7 @@ h3{font-size:1.15rem;margin:1.75rem 0 .6rem}
 p{margin:.4rem 0 .9rem}
 
 /* Hero */
-.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 45%,var(--sea) 100%);color:#fff;padding:56px 20px 84px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(160deg,rgba(11,37,69,.92) 0%,rgba(19,49,92,.82) 45%,rgba(27,108,168,.6) 100%),url(images/night-at-sea.jpg) center 60%/cover no-repeat,var(--navy);color:#fff;padding:56px 20px 84px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--sand);
   clip-path:path("M0,30 C200,60 400,0 600,30 C800,60 1000,0 1200,30 C1400,60 1600,0 1800,30 L1800,60 L0,60 Z")}
 .hero .inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
@@ -110,10 +110,31 @@ ul.checks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;hei
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:720px){.two{grid-template-columns:1fr}.day{grid-template-columns:72px 1fr;gap:12px}.badge .n{font-size:1.3rem}}
 
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:10px;margin-top:1rem}
+.gallery figure{margin:0;position:relative;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--navy)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;color:#fff;font-size:.84rem;font-weight:650;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.gallery .wide{grid-column:span 2}
+.gallery .tall{grid-row:span 2}
+@media (max-width:720px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:94vw;max-height:92vh}
+dialog.lightbox::backdrop{background:rgba(5,15,30,.88)}
+dialog.lightbox img{max-width:94vw;max-height:84vh;display:block;border-radius:10px;margin:0 auto}
+dialog.lightbox p{color:#fff;text-align:center;margin:.6rem 0 0;font-weight:600}
+dialog.lightbox button{position:fixed;top:14px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.4rem;cursor:pointer}
+.deckwrap{display:grid;grid-template-columns:1fr 220px;gap:20px;align-items:start}
+.deckwrap figure{margin:.6rem 0 0;position:sticky;top:70px}
+.deckwrap figure img{width:100%;border-radius:12px;display:block;cursor:zoom-in}
+.deckwrap figcaption{font-size:.82rem;color:var(--muted);margin-top:6px;text-align:center}
+@media (max-width:860px){.deckwrap{grid-template-columns:1fr}.deckwrap figure{display:none}}
 footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 40px}
 .top{position:fixed;right:16px;bottom:16px;background:var(--navy);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;text-decoration:none;box-shadow:var(--shadow);font-size:1.2rem;opacity:.9}
 
 @media print{
+  .gallery{grid-auto-rows:140px}
   nav.toc,.top,.countdown{display:none}
   body{background:#fff}
   section{box-shadow:none;border:1px solid var(--line);break-inside:avoid-page}
@@ -141,6 +162,7 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
 
 <nav class="toc" aria-label="Sections">
   <ul>
+    <li><a href="#ship">Photos</a></li>
     <li><a href="#quick">1 · Quick Reference</a></li>
     <li><a href="#reservations">2 · Reservations</a></li>
     <li><a href="#board">3 · Before We Board</a></li>
@@ -156,6 +178,20 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
 </nav>
 
 <main>
+
+<!-- Photos -->
+<section id="ship">
+  <h2>Meet Star of the Seas</h2>
+  <p class="sub">Our home for the week. Tap a photo to see it bigger.</p>
+  <div class="gallery">
+    <figure class="wide"><img src="images/aerial-dawn.jpg" alt="Star of the Seas sailing in calm blue water at dawn, with an island behind it" loading="lazy"><figcaption>At sea</figcaption></figure>
+    <figure class="tall"><img src="images/aft-sunset.jpg" alt="The back of Star of the Seas at sunset, showing the AquaTheater and waterslides" loading="lazy"><figcaption>The aft: AquaTheater &amp; Thrill Island</figcaption></figure>
+    <figure class="tall"><img src="images/top-down.jpg" alt="Top-down view of Star of the Seas showing the pools, waterpark and AquaDome" loading="lazy"><figcaption>Top-down: pools, slides &amp; AquaDome</figcaption></figure>
+    <figure class="wide"><img src="images/central-park.jpg" alt="Central Park neighborhood on Deck 8, an open-air garden lined with balcony cabins" loading="lazy"><figcaption>Central Park (Deck 8)</figcaption></figure>
+    <figure class="wide"><img src="images/night-at-sea.jpg" alt="Star of the Seas lit up at night with the glowing AquaDome at the front" loading="lazy"><figcaption>The AquaDome lit up at night</figcaption></figure>
+    <figure class="wide"><img src="images/side-view.jpg" alt="Side view of Star of the Seas sailing along a coastline" loading="lazy"><figcaption>All 20 decks</figcaption></figure>
+  </div>
+</section>
 
 <!-- 1 -->
 <section id="quick">
@@ -538,6 +574,7 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
 <section id="decks">
   <h2><span class="num">10</span>Deck-by-Deck Guide</h2>
   <p class="sub">Star of the Seas has 20 guest decks organized into eight "neighborhoods." Elevators are destination-dispatch: tap your deck on the panel outside and it assigns you an elevator (there are no buttons inside). FWD = front of ship, AFT = back.</p>
+  <div class="deckwrap"><div>
   <div class="tw"><table>
     <thead><tr><th>Deck</th><th>Neighborhood</th><th>Major Things on This Deck</th></tr></thead>
     <tbody>
@@ -559,6 +596,9 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
       <tr><td><strong>2</strong></td><td>—</td><td>Gangway / tender embarkation (no public venues).</td></tr>
     </tbody>
   </table></div>
+  </div>
+  <figure><img src="images/top-down.jpg" alt="Top-down view of the ship from bow to stern"><figcaption>From the AquaDome (fwd) back to the AquaTheater (aft)</figcaption></figure>
+  </div>
   <div class="tip"><h4>Tip</h4><p style="margin:0">The midship-aft staircase links the Royal Promenade (5–6), Surfside (7) and Central Park (8). It's the quickest way between them.</p></div>
 </section>
 
@@ -597,6 +637,7 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
 
 <footer>Our Family Cruise Guide · Royal Caribbean · Star of the Seas · Dec 27, 2026 – Jan 3, 2027</footer>
 <a class="top" href="#top" aria-label="Back to top">↑</a>
+<dialog class="lightbox" id="lightbox"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
 
 <script>
 (function(){
@@ -638,6 +679,20 @@ footer{text-align:center;color:var(--muted);font-size:.86rem;padding:10px 16px 4
       });
     }, {rootMargin:'-40% 0px -55% 0px'});
     document.querySelectorAll('main section').forEach(function(s){ io.observe(s); });
+  }
+
+  // Photo lightbox
+  var lb = document.getElementById('lightbox');
+  if (lb && lb.showModal) {
+    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+    document.querySelectorAll('.gallery figure, .deckwrap figure').forEach(function(f){
+      f.addEventListener('click', function(){
+        var img = f.querySelector('img'), cap = f.querySelector('figcaption');
+        lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = cap ? cap.textContent : '';
+        lb.showModal();
+      });
+    });
+    lb.addEventListener('click', function(){ lb.close(); });
   }
 })();
 </script>
